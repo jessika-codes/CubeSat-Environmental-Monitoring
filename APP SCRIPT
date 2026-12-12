@@ -1,0 +1,22 @@
+function doGet(e) {
+
+  var sheet = SpreadsheetApp.getActiveSpreadsheet().getActiveSheet();
+
+  var now = new Date();
+
+  var date = Utilities.formatDate(now, Session.getScriptTimeZone(), "dd/MM/yyyy");
+  var time = Utilities.formatDate(now, Session.getScriptTimeZone(), "HH:mm:ss");
+
+  sheet.appendRow([
+    date,
+    time,
+    e.parameter.temp,
+    e.parameter.hum,
+    e.parameter.mq7,
+    e.parameter.mq135
+  ]);
+
+  return ContentService
+  .createTextOutput("Success")
+  .setMimeType(ContentService.MimeType.TEXT);
+}
